@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
-"""delete-prod-please — one-line entry."""
+"""Delete prod, say please: gracious damage control."""
 import os
 from pathlib import Path
-# Politeness escalates: tea, calligraphy, gratitude to the backup.
-LINE = 'I deleted production by mistake, so I made tea, wrote the incident report in calligraphy, and left the backup a thank-you note.'
-assert 0 < len(LINE) <= 200 and "\n" not in LINE
-assert LINE == LINE.strip()
-out = Path(os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-out.mkdir(parents=True, exist_ok=True)
-(out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-print(LINE)
+
+# Politeness escalates from tea to calligraphy to gratitude.
+LINE = "I deleted production by mistake, so I made tea, wrote the incident report in calligraphy, and left the backup a thank-you note."
+LIMIT = 200
+
+
+def main() -> None:
+    assert 0 < len(LINE) <= LIMIT
+    assert "\n" not in LINE and LINE == LINE.strip()
+    assert LINE.endswith(".")
+    target = Path(os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
+
+
+if __name__ == "__main__":
+    main()
